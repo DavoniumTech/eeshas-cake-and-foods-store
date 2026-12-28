@@ -388,7 +388,8 @@ const $=id=>document.getElementById(id), N=v=>'₦'+v.toLocaleString('en-NG'), f
 let bag=[],cat='All',last,cust={name:'',way:'Delivery',area:''};
 try{const s=JSON.parse(localStorage.getItem('eesha-bag'));if(Array.isArray(s))bag=s.filter(l=>find(l.id)&&l.q>0)}catch(e){}
 const price=p=>p.p?`<span class="price">${N(p.p)} <s>${N(p.was)}</s></span>`:'<span class="price ask">Ask for price</span>';
-const pic=p=>p.img.length?`<img src="${I[p.img[0]]}" alt="${p.n}" loading="lazy">`:'';
+const image=k=>I[k]||I.face;
+const pic=p=>p.img.length?`<img src="${image(p.img[0])}" alt="${p.n}" loading="lazy">`:'';
 const card=p=>`<article class="card"><button class="ph${p.img.length?'':' none'}" data-open="${p.id}" aria-label="View ${p.n}">${pic(p)||'Photo coming soon'}${p.f?'<span class="tag">Featured</span>':''}</button><div class="info"><h3>${p.n}</h3>${price(p)}<button class="add" data-${p.fl?'open':'add'}="${p.id}">${p.fl?'Choose flavour':'Add to bag'}</button></div></article>`;
 const cats=['All','Premixes','Celebration cakes','Small chops','Sweet treats'];
 function shop(){
@@ -429,7 +430,7 @@ function show(html){if($('scrim').hidden)last=document.activeElement;$('sheet').
 function close(){$('scrim').hidden=true;document.body.style.overflow='';last&&last.focus&&last.focus()}
 function detail(id){const p=find(id);cur=p;dq=1;
  const rel=P.filter(x=>x.c===p.c&&x.id!==id&&x.img.length).slice(0,6);
- show(`${p.img.length?`<img class="big" id="big" src="${I[p.img[0]]}" alt="${p.n}">`:'<p class="note" style="clear:both">Photo coming soon.</p>'}
+ show(`${p.img.length?`<img class="big" id="big" src="${image(p.img[0])}" alt="${p.n}">`:'<p class="note" style="clear:both">Photo coming soon.</p>'}
  ${p.img.length>1?`<div class="thumbs">${p.img.map(i=>`<img src="${I[i]}" data-img="${i}" alt="Another view">`).join('')}</div>`:''}
  <p class="note">${p.c}</p><h2>${p.n}</h2>${price(p)}<p style="margin:10px 0">${p.d}</p>
  ${p.fl?`<label>Flavour<select id="fl" style="padding:10px;border-radius:10px">${p.fl.map(f=>`<option>${f}</option>`).join('')}</select></label>`:''}

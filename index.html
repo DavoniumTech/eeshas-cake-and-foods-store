@@ -199,16 +199,26 @@ header nav{display:none}
 .wab{position:fixed;z-index:25;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 5px #fff,0 0 24px #1faa59aa}
 .wab svg{width:28px;height:28px}
 @media(min-width:800px){.art{height:470px}.arch{height:420px}}
+/* Fixed app-like header and polished Google Maps action */
+header{position:fixed!important;top:0;left:0;right:0;width:100%;z-index:80;padding-top:env(safe-area-inset-top,0px);box-shadow:0 8px 24px #4a0d3312}
+.header-spacer{height:112px}
+header .ann{min-height:30px;display:flex;align-items:center;justify-content:center}
+header .bar{min-height:68px}
+.map-btn{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin-top:16px;padding:13px 16px;border-radius:16px;background:linear-gradient(110deg,#16864a,#20ad62);color:#fff;text-decoration:none;box-shadow:0 9px 22px #16864a35;border:1px solid #ffffff55;transition:transform .2s,box-shadow .2s}
+.map-btn:hover{transform:translateY(-2px);box-shadow:0 13px 28px #16864a4d}
+.map-btn svg{width:27px;height:27px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.map-btn span{display:grid;gap:1px;text-align:left}.map-btn strong{font-size:.96rem;line-height:1.2}.map-btn small{font-size:.72rem;opacity:.9}.map-btn>b{margin-left:10px;font-size:1.2rem}
+@media(prefers-reduced-motion:reduce){.map-btn{transition:none}}
 </style>
 
 <div id="loader" aria-hidden="true"><div class="ring"><img data-eesha-image="logo" alt=""></div><b>Eesha's</b></div>
-<div class="ann">✦ Made in Kaduna ✦ Order on WhatsApp ✦</div>
-<header><div class="wrap"><div class="bar">
+<header><div class="ann">✦ Made in Kaduna ✦ Order on WhatsApp ✦</div><div class="wrap"><div class="bar">
  <a class="logo" href="#top"><img data-eesha-image="logo" alt=""><span>Eesha's<small>Cake &amp; Foods Ltd.</small></span></a>
  <button class="ico" id="findBtn" aria-label="Search products"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
  <button class="ico" id="bagBtn" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg><b id="count">0</b></button>
  <button class="ico" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M9 17h11"/></svg></button>
 </div></div></header>
+<div class="header-spacer" aria-hidden="true"></div>
 
 <div class="hero" id="top">
  <span class="spark" style="right:8%;top:4%">✦</span><span class="spark" style="right:22%;top:11%;animation-delay:1s">✦</span>
@@ -277,7 +287,7 @@ header nav{display:none}
 </div></section>
 
 <footer id="contact"><div class="wrap split">
- <div><h2>Come say <em style="color:#ffb3a3">hello</em></h2><p>Sokoto Road, Ungwan Sanusi, Kaduna, Nigeria</p><p class="note" style="color:inherit"><a href="https://www.google.com/maps/search/?api=1&amp;query=Eeshas%20Cake%20and%20Foods%20Limited&amp;query_place_id=ChIJzQ7Npfo1TRARZP1nKbhP_5Y" target="_blank" rel="noopener">Find Eesha's Store on Google Maps ↗</a></p></div>
+ <div><h2>Come say <em style="color:#ffb3a3">hello</em></h2><p>Sokoto Road, Ungwan Sanusi, Kaduna, Nigeria</p><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Eeshas%20Cake%20and%20Foods%20Limited&amp;query_place_id=ChIJzQ7Npfo1TRARZP1nKbhP_5Y" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Find us on Google Maps</strong><small>Get directions to Eesha’s Store</small></span><b aria-hidden="true">↗</b></a></div>
  <div><p>WhatsApp: <a href="https://wa.me/2348069161544" target="_blank" rel="noopener">08069161544</a></p>
   <p>Email: <a href="mailto:eeshascakeandfoods@gmail.com">eeshascakeandfoods@gmail.com</a></p>
   <p>Instagram: <a href="https://instagram.com/eeshascakeandfoodsltd" target="_blank" rel="noopener">@eeshascakeandfoodsltd</a></p>

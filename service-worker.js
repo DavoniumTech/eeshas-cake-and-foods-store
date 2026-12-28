@@ -1,5 +1,5 @@
 /* Eesha's Store offline support */
-const CACHE='eeshas-store-shell-v2';
+const CACHE='eeshas-store-shell-v3';
 const SHELL='./';
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
@@ -21,7 +21,7 @@ self.addEventListener('fetch',event=>{
  if(req.mode==='navigate'){
   event.respondWith((async()=>{
    try{
-    const fresh=await fetch(req);
+    const fresh=await fetch(new Request(req,{cache:'no-store'}));
     if(fresh.ok){const c=await caches.open(CACHE);c.put(SHELL,fresh.clone());}
     return fresh;
    }catch(_){return (await caches.match(req))||(await caches.match(SHELL))||Response.error();}

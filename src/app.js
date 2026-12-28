@@ -1,5 +1,5 @@
 const WA="2348069161544";
-const img=n=>"/images/products/original/Screenshot_2026-12-28-"+n+"_com.whatsapp.w4b.jpg";
+const img=n=>"./images/products/original/Screenshot_2026-12-28-"+n+"_com.whatsapp.w4b.jpg";
 const products=[
 {id:"cake-premix",name:"Eesha's Cake Premix — Assorted Flavours",category:"Baking premixes",price:3000,oldPrice:3500,priceStatus:"visible in supplied listing",weight:"350g",description:"The supplied listing shows vanilla, chocolate, red velvet, coconut and Oreo flavours. The listing displays ₦3,000, reduced from ₦3,500. Confirm current availability before payment.",image:img("12-43-27-270"),gallery:[img("12-43-38-001"),img("12-43-56-218")],featured:true},
 {id:"red-velvet-mix",name:"Lush Red Velvet Cake Mix",category:"Baking premixes",price:null,priceStatus:"not shown",weight:"Not confirmed",description:"Ready-to-bake red velvet cake mix. The product photo shows the pack and a finished red velvet cake. Price and pack weight need confirmation.",image:img("12-44-06-230"),gallery:[img("12-43-38-001")]},

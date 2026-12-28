@@ -445,7 +445,8 @@ function updateOccasionDots(){
  const cards=[...occasionTrack.querySelectorAll('.occasion-card')];
  if(!cards.length)return;
  let nearest=0,best=Infinity;
- cards.forEach((card,i)=>{const distance=Math.abs(card.offsetLeft-occasionTrack.scrollLeft);if(distance<best){best=distance;nearest=i;}});
+ const trackLeft=occasionTrack.getBoundingClientRect().left;
+ cards.forEach((card,i)=>{const distance=Math.abs(card.getBoundingClientRect().left-trackLeft);if(distance<best){best=distance;nearest=i;}});
  occasionIndex=nearest;
  occasionDots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-current',i===nearest?'true':'false'));
 }
@@ -453,8 +454,10 @@ function moveOccasion(index){
  const cards=occasionTrack.querySelectorAll('.occasion-card');
  if(!cards.length)return;
  const next=(index+cards.length)%cards.length;
- occasionTrack.scrollTo({left:cards[next].offsetLeft,behavior:reducedMotion?'auto':'smooth'});
- updateOccasionDots();
+ const targetLeft=cards[next].getBoundingClientRect().left-occasionTrack.getBoundingClientRect().left+occasionTrack.scrollLeft;
+ occasionIndex=next;
+ occasionDots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-current',i===next?'true':'false'));
+ occasionTrack.scrollTo({left:targetLeft,behavior:reducedMotion?'auto':'smooth'});
 }
 function stopOccasionTimer(){if(occasionTimer){clearInterval(occasionTimer);occasionTimer=null;}}
 function startOccasionTimer(){

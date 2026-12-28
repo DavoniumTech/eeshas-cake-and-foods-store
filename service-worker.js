@@ -1,5 +1,5 @@
 /* Eesha's Store offline support */
-const CACHE='eeshas-store-shell-v4';
+const CACHE='eeshas-store-shell-v5';
 const SHELL='./';
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{

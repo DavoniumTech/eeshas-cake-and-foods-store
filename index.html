@@ -209,6 +209,32 @@ header .bar{min-height:68px}
 .map-btn svg{width:27px;height:27px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .map-btn span{display:grid;gap:1px;text-align:left}.map-btn strong{font-size:.96rem;line-height:1.2}.map-btn small{font-size:.72rem;opacity:.9}.map-btn>b{margin-left:10px;font-size:1.2rem}
 @media(prefers-reduced-motion:reduce){.map-btn{transition:none}}
+
+/* Eesha's Store polish: seller identity, occasion discovery and brighter photography */
+.seller-intro{padding:30px 0 12px;background:linear-gradient(135deg,#fff7fb,#fff9dc)}
+.seller-card{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:16px;padding:18px;border:1px solid #ffd3e5;border-radius:24px;background:linear-gradient(120deg,#fff,#fff8e8);box-shadow:0 12px 34px #e6005c12}
+.seller-card>img{width:76px;height:76px;object-fit:cover;border-radius:22px;border:3px solid #fff;box-shadow:0 5px 18px #e6005c22}
+.seller-kicker{display:inline-flex;align-items:center;gap:6px;color:#b40059;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.seller-card h2{font-size:clamp(1.45rem,5vw,2.1rem);margin:4px 0}
+.seller-card p{font-size:.9rem;color:#85526f}
+.seller-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.seller-actions .btn{padding:9px 15px;font-size:.84rem}
+.occasion-section{background:linear-gradient(145deg,#fff7fb,#fff9e8)}
+.occasion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.occasion-card{position:relative;min-height:178px;overflow:hidden;border:0;border-radius:22px;background:#4a0d33;text-align:left;color:#fff;box-shadow:0 9px 25px #4a0d3320;isolation:isolate}
+.occasion-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s,filter .45s;filter:brightness(.78) saturate(1.1)}
+.occasion-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#28051dcc 0%,#28051d22 75%)}
+.occasion-card:hover img,.occasion-card:focus-visible img{transform:scale(1.06);filter:brightness(.9) saturate(1.2)}
+.occasion-card strong{position:absolute;left:13px;right:10px;bottom:13px;font:700 1.12rem var(--d);text-shadow:0 2px 12px #0008}
+.occasion-card small{display:block;font:600 .7rem var(--b);opacity:.9;margin-top:3px}
+#shop .ph img,.card .ph img,.cols .col img,.split>img,.art img{filter:brightness(1.055) saturate(1.12) contrast(1.025)}
+.card .ph{background:linear-gradient(135deg,#fff1f7,#fff5d8)}
+.card .ph img{transition:transform .55s,filter .55s}
+.card:hover .ph img{filter:brightness(1.1) saturate(1.18) contrast(1.03)}
+.ph img,.big,.thumbs img{background:#fff8ef}
+.map-btn{min-height:64px;padding:14px 18px}
+@media(min-width:560px){.occasion-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.occasion-card{min-height:205px}}
+@media(max-width:420px){.seller-card{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.seller-card>img{width:62px;height:62px}.occasion-card{min-height:155px}.occasion-card strong{font-size:1rem}}
 </style>
 
 <div id="loader" aria-hidden="true"><div class="ring"><img data-eesha-image="logo" alt=""></div><b>Eesha's</b></div>
@@ -242,7 +268,20 @@ header .bar{min-height:68px}
 </div>
 <div class="ribbon" aria-hidden="true"><div><span>Celebration cakes ✦ Small chops ✦ Cake premix ✦ Puff puff ✦ Doughnuts ✦ Meat pies ✦&nbsp;</span><span>Celebration cakes ✦ Small chops ✦ Cake premix ✦ Puff puff ✦ Doughnuts ✦ Meat pies ✦&nbsp;</span></div></div>
 
+<section class="seller-intro" id="seller"><div class="wrap"><div class="seller-card">
+  <img data-eesha-image="logo" alt="Eesha's Cake & Foods seller logo">
+  <div><span class="seller-kicker">✦ Meet your seller</span><h2>Eesha's Cake &amp; Foods</h2><p>Locally made in Kaduna · Cakes, baking premixes and small chops.</p>
+   <div class="seller-actions"><a class="btn" href="https://wa.me/2348069161544" target="_blank" rel="noopener">Chat with seller ↗</a><a class="btn alt" href="#contact">Seller details</a></div>
+  </div>
+ </div></div></section>
+
 <section><div class="wrap"><p class="script">our collections</p><h2>What are we <em>serving?</em></h2><div class="cols" id="cols"></div></div></section>
+
+<section class="occasion-section" id="occasions"><div class="wrap">
+ <p class="script">make it memorable</p><h2>Shop by <em>occasion</em></h2>
+ <p class="note">Choose what you're celebrating and tell us what you'd love.</p>
+ <div class="occasion-grid" id="occasion-grid"></div>
+</div></section>
 
 <section id="shop" style="padding-top:8px"><div class="wrap">
  <p class="script">pick your favourite</p><h2>Shop <em>everything</em></h2>
@@ -265,7 +304,7 @@ header .bar{min-height:68px}
  <div><p class="script">made just for you</p><h2>Tell us about <em>your cake</em></h2><p style="margin-bottom:18px;opacity:.85">Send your idea. Get a price.</p><img data-eesha-image="bride" alt="Tall striped bridal shower cake with gold decorations" style="max-height:420px;object-fit:cover"></div>
  <form id="cform" novalidate>
   <label>Your name<input id="cname" autocomplete="name"></label>
-  <label>Occasion<select id="cocc"><option>Birthday</option><option>Wedding</option><option>Bridal shower</option><option>Graduation</option><option>Sallah</option><option>Other</option></select></label>
+  <label>Occasion<select id="cocc"><option>Birthday</option><option>Christmas</option><option>New Year</option><option>Valentine&#39;s Day</option><option>Wedding</option><option>Anniversary</option><option>Graduation</option><option>Baby Shower</option><option>Other</option></select></label>
   <label>Date needed<input id="cdate" type="date"></label>
   <label>Size or number of guests<input id="csize" placeholder="e.g. 8 inches, or 30 guests"></label>
   <label>Theme, flavour, name on the cake<textarea id="cidea" rows="3"></textarea></label>
@@ -339,6 +378,8 @@ function shop(){
  $('chips').innerHTML=cats.map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 }
 const wa=m=>'https://wa.me/2348069161544?text='+encodeURIComponent(m);
+const occasions=[['Birthday','face','Make their day unforgettable'],['Christmas','donuts','A little festive sweetness'],['New Year','black','Welcome a fresh beginning'],["Valentine's Day",'redvelvet','Share something lovely'],['Wedding','bride','Celebrate your forever'],['Anniversary','salma','Mark another beautiful year'],['Graduation','uniform','Celebrate the big achievement'],['Baby Shower','cupcakes','Welcome the little one']];
+$('occasion-grid').innerHTML=occasions.map(function(o){return '<button class="occasion-card" type="button" data-occasion="'+o[0]+'"><img src="'+I[o[1]]+'" alt="" loading="lazy"><strong>'+o[0]+'<small>'+o[2]+'</small></strong></button>'}).join('');
 $('cols').innerHTML=[['Celebration cakes','uniform','Made to order'],['Premixes','boxes','Bake at home'],['Small chops','samosa','For your guests'],['Sweet treats','donuts','Boxes and packs']].map(([c,i,s])=>`<button class="col" data-go="${c}"><img src="${I[i]}" alt="" loading="lazy"><strong>${c}</strong><span>${s}</span></button>`).join('');
 function save(){try{localStorage.setItem('eesha-bag',JSON.stringify(bag))}catch(e){}
  const n=bag.reduce((a,l)=>a+l.q,0),sum=subtotal();
@@ -383,9 +424,10 @@ document.addEventListener('submit',e=>{e.preventDefault();
 document.addEventListener('input',e=>{const k={oname:'name',oway:'way',oarea:'area'}[e.target.id];if(k)cust[k]=e.target.value});
 document.addEventListener('click',e=>{
  if(e.target===$('scrim'))return close();
- const t=e.target.closest('[data-open],[data-add],[data-cat],[data-go],[data-reset],[data-close],[data-img],[data-dq],[data-dadd],[data-q],[data-del]');if(!t)return;
+ const t=e.target.closest('[data-open],[data-add],[data-cat],[data-go],[data-reset],[data-close],[data-img],[data-dq],[data-dadd],[data-q],[data-del],[data-occasion]');if(!t)return;
  const d=t.dataset;
- if(d.open)detail(d.open);
+ if(d.occasion){$('cocc').value=d.occasion;$('custom').scrollIntoView({behavior:'smooth',block:'start'});$('cname').focus({preventScroll:true})}
+ else if(d.open)detail(d.open);
  else if(d.add){add(d.add);t.textContent='Added ✓';setTimeout(()=>t.textContent='Add to bag',1200)}
  else if(d.cat){cat=d.cat;shop()}
  else if(d.go){close();cat=d.go;$('q').value='';shop();$('shop').scrollIntoView()}
@@ -399,7 +441,7 @@ document.addEventListener('click',e=>{
 $('bagBtn').onclick=$('float').onclick=cart;
 $('q').addEventListener('input',()=>{cat='All';shop()});
 $('findBtn').onclick=()=>{$('q').scrollIntoView({block:'center'});$('q').focus({preventScroll:true})};
-$('menuBtn').onclick=()=>show(`<p class="script">menu</p><nav class="menu">${[['top','Home'],['shop','Shop'],['premix','Premixes'],['custom','Custom cakes'],['about','Our story'],['contact','Contact']].map(([h,t])=>`<a href="#${h}" data-close>${t}<span>↗</span></a>`).join('')}</nav>`);
+$('menuBtn').onclick=()=>show(`<p class="script">menu</p><nav class="menu">${[['seller','Seller'],['top','Home'],['occasions','Occasions'],['shop','Shop'],['premix','Premixes'],['custom','Custom cakes'],['about','Our story'],['contact','Contact']].map(([h,t])=>`<a href="#${h}" data-close>${t}<span>↗</span></a>`).join('')}</nav>`);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scrim').hidden)close()});
 shop();save();
 if('IntersectionObserver'in window){

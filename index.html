@@ -236,9 +236,18 @@ header .bar{min-height:68px}
 @media(min-width:560px){.occasion-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.occasion-card{min-height:205px}}
 @media(max-width:420px){.seller-card{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:14px}.seller-card>img{width:62px;height:62px}.occasion-card{min-height:155px}.occasion-card strong{font-size:1rem}}
 
-/* Shop by occasion: one horizontal swipe row on mobile and desktop. */
-.occasion-grid{display:flex!important;flex-wrap:nowrap!important;gap:12px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 16px;margin-top:20px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.occasion-card{flex:0 0 clamp(190px,72vw,245px);width:clamp(190px,72vw,245px);min-width:0;scroll-snap-align:start}
+/* Shop by occasion: swipeable, timed carousel with accessible position dots. */
+.occasion-grid{display:flex!important;flex-wrap:nowrap!important;gap:12px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 10px;margin-top:20px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.occasion-grid::-webkit-scrollbar{display:none}
+.occasion-card{flex:0 0 86%;width:86%;min-width:0;scroll-snap-align:start;min-height:205px}
+.occasion-card img{transform:scale(1.015);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.occasion-card.is-active img{transform:scale(1.055)}
+.occasion-dots{display:flex;justify-content:center;align-items:center;gap:8px;padding:3px 0 2px}
+.occasion-dots button{width:7px;height:7px;min-width:7px;padding:0;border:0;border-radius:50%;background:#d6aabd;opacity:.7;cursor:pointer;transition:width .25s,background .25s,opacity .25s}
+.occasion-dots button[aria-current="true"]{width:22px;border-radius:8px;background:#a52b68;opacity:1}
+@media(min-width:760px){.occasion-card{flex-basis:calc(50% - 6px);width:calc(50% - 6px);min-height:225px}}
+@media(max-width:420px){.occasion-card{min-height:178px}}
+@media(prefers-reduced-motion:reduce){.occasion-grid{scroll-behavior:auto}.occasion-card img,.occasion-dots button{transition:none}}
 
 </style>
 
@@ -379,9 +388,9 @@ const P=[
  {id:'butterfly',n:'Butterfly Gown Cake',c:'Celebration cakes',img:['girl'],d:'A painted gown surrounded by butterflies.'},
  {id:'bride',n:'Bride-to-Be Stripes',c:'Celebration cakes',img:['bride'],d:'Tall striped cake with pearls and gold spheres.'},
  {id:'uniform',n:'Uniform Fondant Cake',c:'Celebration cakes',img:['uniform','doctor'],d:'Shaped to match a uniform or profession.'},
- {id:'drip',n:'Chocolate Drip Cake',c:'Celebration cakes',img:['sallah'],d:'Your own greeting written on top.'},
+ {id:'drip',n:'Chocolate Drip Cake',c:'Celebration cakes',img:['bride'],d:'Your own greeting written on top.'},
  {id:'box',n:'Small Chops Box',c:'Small chops',img:['chops'],d:'Samosa, spring rolls, puff puff, doughnuts and peppered meat.',f:1},
- {id:'samosa',n:'Samosa Packs',c:'Small chops',img:['samosa'],d:'Fried samosa packed and tied for guests.'},
+ {id:'samosa',n:'Mixed Small Chops',c:'Small chops',img:['chops'],d:'A mix of small chops for guests.'},
  {id:'skewers',n:'Beef Skewers',c:'Small chops',img:['skewers'],d:'Peppered beef with onion, carrot and cucumber.'},
  {id:'pies',n:'Meat Pies',c:'Small chops',img:['pies'],d:'Golden baked pies.'},
  {id:'donuts',n:'Filled Doughnuts',c:'Sweet treats',img:['donuts','buns'],d:'Soft doughnuts with chocolate or red filling.',f:1},
@@ -423,6 +432,55 @@ const occasions=[
  ['New Year','black','Welcome a fresh beginning']
 ];
 $('occasion-grid').innerHTML=occasions.map(function(o){return '<button class="occasion-card" type="button" data-occasion="'+o[0]+'"><img src="'+I[o[1]]+'" alt="" loading="lazy"><strong>'+o[0]+'<small>'+o[2]+'</small></strong></button>'}).join('');
+const occasionTrack=$('occasion-grid');
+const occasionDots=document.createElement('div');
+occasionDots.className='occasion-dots';
+occasionDots.setAttribute('role','group');
+occasionDots.setAttribute('aria-label','Choose an occasion slide');
+occasionDots.innerHTML=occasions.map((o,i)=>'<button type="button" aria-label="Show '+o[0]+'" aria-current="'+(i===0?'true':'false')+'" data-occasion-dot="'+i+'"></button>').join('');
+occasionTrack.insertAdjacentElement('afterend',occasionDots);
+const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let occasionTimer=null,occasionPaused=false,occasionResume=null,occasionIndex=0;
+function updateOccasionDots(){
+ const cards=[...occasionTrack.querySelectorAll('.occasion-card')];
+ if(!cards.length)return;
+ let nearest=0,best=Infinity;
+ cards.forEach((card,i)=>{const distance=Math.abs(card.offsetLeft-occasionTrack.scrollLeft);if(distance<best){best=distance;nearest=i;}});
+ occasionIndex=nearest;
+ occasionDots.querySelectorAll('button').forEach((dot,i)=>dot.setAttribute('aria-current',i===nearest?'true':'false'));
+}
+function moveOccasion(index){
+ const cards=occasionTrack.querySelectorAll('.occasion-card');
+ if(!cards.length)return;
+ const next=(index+cards.length)%cards.length;
+ occasionTrack.scrollTo({left:cards[next].offsetLeft,behavior:reducedMotion?'auto':'smooth'});
+ updateOccasionDots();
+}
+function stopOccasionTimer(){if(occasionTimer){clearInterval(occasionTimer);occasionTimer=null;}}
+function startOccasionTimer(){
+ stopOccasionTimer();
+ if(reducedMotion||occasionPaused||document.hidden)return;
+ occasionTimer=setInterval(()=>moveOccasion(occasionIndex+1),3000);
+}
+function pauseOccasions(){
+ occasionPaused=true;stopOccasionTimer();
+ if(occasionResume)clearTimeout(occasionResume);
+}
+function resumeOccasions(){
+ occasionPaused=false;
+ if(occasionResume)clearTimeout(occasionResume);
+ startOccasionTimer();
+}
+occasionTrack.addEventListener('scroll',()=>{updateOccasionDots();},{passive:true});
+occasionTrack.addEventListener('pointerdown',pauseOccasions,{passive:true});
+['pointerup','pointercancel'].forEach(type=>occasionTrack.addEventListener(type,()=>{if(occasionResume)clearTimeout(occasionResume);occasionResume=setTimeout(resumeOccasions,900);},{passive:true}));
+occasionTrack.addEventListener('mouseenter',pauseOccasions);
+occasionTrack.addEventListener('mouseleave',resumeOccasions);
+occasionTrack.addEventListener('focusin',pauseOccasions);
+occasionTrack.addEventListener('focusout',e=>{if(!occasionTrack.contains(e.relatedTarget))resumeOccasions();});
+occasionDots.addEventListener('click',e=>{const dot=e.target.closest('[data-occasion-dot]');if(!dot)return;pauseOccasions();moveOccasion(Number(dot.dataset.occasionDot));if(occasionResume)clearTimeout(occasionResume);occasionResume=setTimeout(resumeOccasions,2200);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOccasionTimer();else startOccasionTimer();});
+startOccasionTimer();
 $('cols').innerHTML=[['Celebration cakes','uniform','Made to order'],['Premixes','boxes','Bake at home'],['Small chops','samosa','For your guests'],['Sweet treats','donuts','Boxes and packs']].map(([c,i,s])=>`<button class="col" data-go="${c}"><img src="${I[i]}" alt="" loading="lazy"><strong>${c}</strong><span>${s}</span></button>`).join('');
 function save(){try{localStorage.setItem('eesha-bag',JSON.stringify(bag))}catch(e){}
  const n=bag.reduce((a,l)=>a+l.q,0),sum=subtotal();

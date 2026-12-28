@@ -304,7 +304,12 @@ header .bar{min-height:68px}
  <div><p class="script">made just for you</p><h2>Tell us about <em>your cake</em></h2><p style="margin-bottom:18px;opacity:.85">Send your idea. Get a price.</p><img data-eesha-image="bride" alt="Tall striped bridal shower cake with gold decorations" style="max-height:420px;object-fit:cover"></div>
  <form id="cform" novalidate>
   <label>Your name<input id="cname" autocomplete="name"></label>
-  <label>Occasion<select id="cocc"><option>Birthday</option><option>Christmas</option><option>New Year</option><option>Valentine&#39;s Day</option><option>Wedding</option><option>Anniversary</option><option>Graduation</option><option>Baby Shower</option><option>Other</option></select></label>
+  <label>Occasion<select id="cocc">
+   <option>Birthday</option><option>Sallah (Eid)</option><option>Ramadan &amp; Iftar</option>
+   <option>Wedding</option><option>Anniversary</option><option>Naming Ceremony</option>
+   <option>Graduation</option><option>Baby Shower</option><option>Mother's Day</option>
+   <option>Father's Day</option><option>Christmas</option><option>New Year</option><option>Other</option>
+  </select></label>
   <label>Date needed<input id="cdate" type="date"></label>
   <label>Size or number of guests<input id="csize" placeholder="e.g. 8 inches, or 30 guests"></label>
   <label>Theme, flavour, name on the cake<textarea id="cidea" rows="3"></textarea></label>
@@ -378,7 +383,20 @@ function shop(){
  $('chips').innerHTML=cats.map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 }
 const wa=m=>'https://wa.me/2348069161544?text='+encodeURIComponent(m);
-const occasions=[['Birthday','face','Make their day unforgettable'],['Christmas','donuts','A little festive sweetness'],['New Year','black','Welcome a fresh beginning'],["Valentine's Day",'redvelvet','Share something lovely'],['Wedding','bride','Celebrate your forever'],['Anniversary','salma','Mark another beautiful year'],['Graduation','uniform','Celebrate the big achievement'],['Baby Shower','cupcakes','Welcome the little one']];
+const occasions=[
+ ['Birthday','face','Make their day unforgettable'],
+ ['Sallah (Eid)','sallah','Celebrate with family, sharing and sweet treats'],
+ ['Ramadan & Iftar','sallah','Thoughtful treats for iftar and gatherings'],
+ ['Wedding','bride','Celebrate your forever'],
+ ['Anniversary','salma','Mark another beautiful year'],
+ ['Naming Ceremony','cupcakes','Welcome a precious new arrival'],
+ ['Graduation','uniform','Celebrate the big achievement'],
+ ['Baby Shower','cupcakes','Welcome the little one'],
+ ["Mother's Day",'amina','A sweet thank-you for Mum'],
+ ["Father's Day",'black','Celebrate Dad'],
+ ['Christmas','donuts','A little festive sweetness'],
+ ['New Year','black','Welcome a fresh beginning']
+];
 $('occasion-grid').innerHTML=occasions.map(function(o){return '<button class="occasion-card" type="button" data-occasion="'+o[0]+'"><img src="'+I[o[1]]+'" alt="" loading="lazy"><strong>'+o[0]+'<small>'+o[2]+'</small></strong></button>'}).join('');
 $('cols').innerHTML=[['Celebration cakes','uniform','Made to order'],['Premixes','boxes','Bake at home'],['Small chops','samosa','For your guests'],['Sweet treats','donuts','Boxes and packs']].map(([c,i,s])=>`<button class="col" data-go="${c}"><img src="${I[i]}" alt="" loading="lazy"><strong>${c}</strong><span>${s}</span></button>`).join('');
 function save(){try{localStorage.setItem('eesha-bag',JSON.stringify(bag))}catch(e){}

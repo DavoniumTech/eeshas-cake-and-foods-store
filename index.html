@@ -450,7 +450,7 @@ document.addEventListener('submit',e=>{
    `Order method: ${way}`,
    `${way==='Delivery'?'Delivery area':'Pickup details'}: ${area||'Please confirm the details'}`,
    'Please confirm product availability, any unpriced items and the final total. Thank you.'
-  ].filter(Boolean).join('\\n');
+  ].filter(Boolean).join('\n');
   openWhatsApp(message);
  }
  if(e.target.id==='cform'){
@@ -463,7 +463,7 @@ document.addEventListener('submit',e=>{
    `Size / guests: ${$('csize').value.trim()||'Please advise'}`,
    `Design and flavour details: ${$('cidea').value.trim()||'To discuss'}`,
    'Please let me know the available options and price. Thank you.'
-  ].join('\\n');
+  ].join('\n');
   openWhatsApp(message);
  }
 });

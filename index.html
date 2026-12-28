@@ -484,7 +484,7 @@ occasionTrack.addEventListener('focusout',e=>{if(!occasionTrack.contains(e.relat
 occasionDots.addEventListener('click',e=>{const dot=e.target.closest('[data-occasion-dot]');if(!dot)return;pauseOccasions();moveOccasion(Number(dot.dataset.occasionDot));if(occasionResume)clearTimeout(occasionResume);occasionResume=setTimeout(resumeOccasions,2200);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopOccasionTimer();else startOccasionTimer();});
 startOccasionTimer();
-$('cols').innerHTML=[['Celebration cakes','uniform','Made to order'],['Premixes','boxes','Bake at home'],['Small chops','samosa','For your guests'],['Sweet treats','donuts','Boxes and packs']].map(([c,i,s])=>`<button class="col" data-go="${c}"><img src="${I[i]}" alt="" loading="lazy"><strong>${c}</strong><span>${s}</span></button>`).join('');
+$('cols').innerHTML=[['Celebration cakes','uniform','Made to order'],['Premixes','boxes','Bake at home'],['Small chops','chops','For your guests'],['Sweet treats','donuts','Boxes and packs']].map(([c,i,s])=>`<button class="col" data-go="${c}"><img src="${I[i]}" alt="" loading="lazy"><strong>${c}</strong><span>${s}</span></button>`).join('');
 function save(){try{localStorage.setItem('eesha-bag',JSON.stringify(bag))}catch(e){}
  const n=bag.reduce((a,l)=>a+l.q,0),sum=subtotal();
  $('count').textContent=n;

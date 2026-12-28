@@ -305,7 +305,7 @@ header .bar{min-height:68px}
  <form id="cform" novalidate>
   <label>Your name<input id="cname" autocomplete="name"></label>
   <label>Occasion<select id="cocc">
-   <option>Birthday</option><option>Sallah (Eid)</option><option>Ramadan &amp; Iftar</option>
+   <option>Birthday</option><option>Sallah – Eid al-Fitr</option><option>Sallah – Eid al-Adha</option><option>Ramadan &amp; Iftar</option>
    <option>Wedding</option><option>Anniversary</option><option>Naming Ceremony</option>
    <option>Graduation</option><option>Baby Shower</option><option>Mother's Day</option>
    <option>Father's Day</option><option>Christmas</option><option>New Year</option><option>Other</option>
@@ -385,7 +385,7 @@ function shop(){
 const wa=m=>'https://wa.me/2348069161544?text='+encodeURIComponent(m);
 const occasions=[
  ['Birthday','face','Make their day unforgettable'],
- ['Sallah (Eid)','sallah','Celebrate with family, sharing and sweet treats'],
+ ['Sallah – Eid al-Fitr','sallah','Celebrate the end of Ramadan with family and sweet treats'],\n ['Sallah – Eid al-Adha','sallah','Share the joy of Eid with family, guests and loved ones'],
  ['Ramadan & Iftar','sallah','Thoughtful treats for iftar and gatherings'],
  ['Wedding','bride','Celebrate your forever'],
  ['Anniversary','salma','Mark another beautiful year'],
@@ -428,17 +428,45 @@ function cart(){
  <label>Area, or anything we should know<input id="oarea"></label>
  <p class="err" id="oerr" role="alert"></p><button class="btn" type="submit">Order on WhatsApp</button><div id="oout"></div></form>`);
  $('oname').value=cust.name;$('oway').value=cust.way;$('oarea').value=cust.area}
-/* a real link plus a copy button, because some app views block new tabs */
-function handoff(box,msg){box.innerHTML=`<a class="btn" style="display:block;background:#1f8f4e;color:#fff" target="_blank" rel="noopener">Open WhatsApp</a><p class="note" style="margin-top:8px">Not opening? <button type="button" style="text-decoration:underline;color:inherit">Copy the message</button> and send it to 08069161544.</p><textarea readonly rows="6"></textarea>`;
- box.querySelector('a').href=wa(msg);const ta=box.querySelector('textarea');ta.value=msg;
- box.querySelector('button').onclick=e=>{const sel=()=>ta.select();navigator.clipboard?navigator.clipboard.writeText(msg).then(()=>e.target.textContent='Copied',sel):sel()};
- box.scrollIntoView({block:'nearest'})}
-document.addEventListener('submit',e=>{e.preventDefault();
- if(e.target.id==='oform'){const n=$('oname').value.trim();$('oerr').textContent=n?'':'Enter your name so the team knows who is ordering.';if(!n)return $('oname').focus();
-  const lines=bag.map(l=>{const p=find(l.id);return `- ${l.q} x ${p.n}${l.fl?' ('+l.fl+')':''}: ${p.p?N(p.p*l.q):'please confirm price'}`});
-  handoff($('oout'),`Hello Eesha's Cake & Foods, I would like to order:\n${lines.join('\n')}\nSubtotal of priced items: ${subtotal()?N(subtotal()):'none yet'}\nName: ${n}\n${$('oway').value}: ${$('oarea').value||'to discuss'}\nPlease confirm availability and total.`)}
- if(e.target.id==='cform'){const n=$('cname').value.trim();$('cerr').textContent=n?'':'Enter your name before sending.';if(!n)return $('cname').focus();
-  handoff($('cout'),`Hello Eesha, I want a custom cake.\nName: ${n}\nOccasion: ${$('cocc').value}\nDate: ${$('cdate').value||'not decided'}\nSize: ${$('csize').value||'please advise'}\nDetails: ${$('cidea').value||'to discuss'}`)}});
+/* Send the completed order straight to WhatsApp in the same user gesture. */
+function openWhatsApp(message){window.location.assign(wa(message))}
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='oform'){
+  const n=$('oname').value.trim()||'Not provided';
+  const area=$('oarea').value.trim();
+  const way=$('oway').value;
+  const lines=bag.map(l=>{
+   const p=find(l.id);
+   return `- ${l.q} x ${p.n}${l.fl?' ('+l.fl+')':''}: ${p.p?N(p.p*l.q):'price to be confirmed'}`;
+  });
+  const known=bag.some(l=>!find(l.id).p);
+  const message=[
+   "Assalamu Alaikum, Eesha's Cake & Foods. I would like to place an order:",
+   ...lines,
+   `Subtotal of priced items: ${subtotal()?N(subtotal()):'To be confirmed'}`,
+   known?'Some item prices need confirmation.':'',
+   `Customer name: ${n}`,
+   `Order method: ${way}`,
+   `${way==='Delivery'?'Delivery area':'Pickup details'}: ${area||'Please confirm the details'}`,
+   'Please confirm product availability, any unpriced items and the final total. Thank you.'
+  ].filter(Boolean).join('\\n');
+  openWhatsApp(message);
+ }
+ if(e.target.id==='cform'){
+  const n=$('cname').value.trim()||'Not provided';
+  const message=[
+   "Assalamu Alaikum, Eesha's Cake & Foods. I would like to enquire about a custom cake.",
+   `Name: ${n}`,
+   `Occasion: ${$('cocc').value}`,
+   `Date needed: ${$('cdate').value||'Not decided'}`,
+   `Size / guests: ${$('csize').value.trim()||'Please advise'}`,
+   `Design and flavour details: ${$('cidea').value.trim()||'To discuss'}`,
+   'Please let me know the available options and price. Thank you.'
+  ].join('\\n');
+  openWhatsApp(message);
+ }
+});
 document.addEventListener('input',e=>{const k={oname:'name',oway:'way',oarea:'area'}[e.target.id];if(k)cust[k]=e.target.value});
 document.addEventListener('click',e=>{
  if(e.target===$('scrim'))return close();
